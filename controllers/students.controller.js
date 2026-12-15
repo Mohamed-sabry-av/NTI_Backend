@@ -38,4 +38,3 @@ export function remove(req, res) {
   res.status(204).send();
 }
 
-export { getAll, getOne, create, update, remove };
