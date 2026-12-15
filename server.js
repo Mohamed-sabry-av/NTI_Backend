@@ -1,12 +1,14 @@
 import express from "express";
 import connectDB from "./config/db.config.js";
 import studentsRouter from "./routes/students.route.js";
+import authRouter from "./routes/auth.route.js"
 
 const app = express();
 
 app.use(express.json());
 
 app.use("/students", studentsRouter);
+app.use("/auth", authRouter)
 
 app.use(logger);
 
@@ -26,3 +28,6 @@ connectDB()
   .catch((err) => {
     console.log(`"DB connection failed:`, err.message);
   });
+
+
+  // server -> Routes -> Controller -> Model

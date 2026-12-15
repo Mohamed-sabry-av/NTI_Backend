@@ -1,40 +1,57 @@
-let students = [
-  { id: 1, name: "Ali", track: "Backend" },
-  { id: 2, name: "Sara", track: "Frontend" },
-];
-let nextId = 3;
+import { User } from "../models/user.model.js";
 
-export function getAll(req, res) {
-  res.json(students);
-}
+// get all
+export async function getAll(req, res) {
+  try {
+    const students = await User.find({ role: "student" });
 
-export function getOne(req, res) {
-  const student = students.find((s) => s.id === Number(req.params.id));
-  if (!student) return res.status(404).json({ message: "Student not found" });
-  res.json(student);
-}
-
-export function create(req, res) {
-  const { name, track } = req.body;
-  const newStudent = { id: nextId++, name, track };
-  students.push(newStudent);
-  res.status(201).json({ student: newStudent, time: req.sa3aa });
-}
-
-export function update(req, res) {
-  const student = students.find((s) => s.id === Number(req.params.id));
-  if (!student) return res.status(404).json({ message: "Student not found" });
-  student.name = req.body.name;
-  student.track = req.body.track;
-  res.json(student);
-}
-
-export function remove(req, res) {
-  const id = Number(req.params.id);
-  if (!students.some((s) => s.id === id)) {
-    return res.status(404).json({ message: "Student not found" });
+    res.json(students);
+  } catch (err) {
+    res.status(500).json({ message: "Server error" });
   }
-  students = students.filter((s) => s.id !== id);
-  res.status(204).send();
 }
 
+// get one
+export async function getOne(req, res) {
+  try {
+    const student = await User.findOne({ _id: req.params.id, role: "student" });
+    if (!student) return res.status(404).json({ err: "Student not found" });
+
+    res.status(200).json(student);
+  } catch (err) {
+    res.status(500).json({ message: "Server error" });
+  }
+}
+
+// update
+export async function update(req, res) {
+  try {
+    const { name, track } = req.body;
+
+    const student = await User.findByIdAndUpdate(
+      { _id: req.params.id, role: "student" },
+      { name, track },
+      { returnDocument: "after" },
+    );
+    if (!student) return res.status(404).json({ err: "Student not found" });
+
+    res.json(student);
+  } catch (err) {
+    res.status(500).json({ message: "Server error" });
+  }
+}
+// remove
+
+export async function remove(req, res) {
+  try {
+    const student = await User.findByIdAndDelete({
+      _id: req.params.id,
+      role: "student",
+    });
+    if (!student) return res.status(404).json({ err: "Student not found" });
+
+    res.status(200).json(student);
+  } catch (err) {
+    res.status(500).json({ message: "Server error" });
+  }
+}

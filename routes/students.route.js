@@ -1,21 +1,18 @@
 import express from "express";
-const router = express.Router();
-
 import {
   getAll,
   getOne,
-  create,
-  update,
   remove,
+  update,
 } from "../controllers/students.controller.js";
-import { validateBody } from "../middlewares/validateStudent.middleware.js";
+import { validateId } from "../middlewares/validteId.middleware.js";
+const router = express.Router();
 
 router.get("/", getAll);
-router.get("/:id", getOne);
+router.get("/:id", validateId, getOne);
 
-router.post("/", validateBody, create);
-router.put("/:id", validateBody, update);
+router.put("/:id", validateId, update);
 
-router.delete("/:id", remove);
+router.delete("/:id", validateId, remove);
 
 export default router;
