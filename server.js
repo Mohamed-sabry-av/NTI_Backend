@@ -8,7 +8,7 @@ const app = express();
 app.use(express.json());
 
 app.use("/students", studentsRouter);
-app.use("/auth", authRouter)
+app.use("/auth", authRouter) 
 
 app.use(logger);
 
